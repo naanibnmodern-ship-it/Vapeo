@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VAPEO Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Mobile Hamburger -->
+  <button id="mobileMenuBtn" class="mobile-menu-btn">☰</button>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>VAPEO</h2>
+    <button id="tabDashboard">Dashboard</button>
+    <button id="tabStock">Stock</button>
+    <button id="tabSales">Record Sale</button>
+    <button id="tabUsers">Users</button>
+    <button id="logoutBtn">Logout</button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <!-- Dashboard Section -->
+    <section id="dashboard">
+      <h1>Dashboard</h1>
+      <div class="cards">
+        <div class="card" id="totalStockCard">Total Stock: —</div>
+        <div class="card" id="totalItemsSoldCard">Items Sold: —</div>
+        <div class="card" id="totalRevenueCard">Revenue: —</div>
+      </div>
+
+      <div class="filters">
+        <label>From: <input type="date" id="filterStart"></label>
+        <label>To: <input type="date" id="filterEnd"></label>
+        <label>Search: <input type="text" id="searchBox" placeholder="product/customer/contact"></label>
+        <button id="applyFiltersBtn">Apply</button>
+        <button id="exportCsvBtn">Export CSV</button>
+      </div>
+
+      <canvas id="productRevenueChart" width="800" height="300"></canvas>
+
+      <h2>Sales History</h2>
+      <div class="table-container">
+        <table id="salesHistoryTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Product</th>
+              <th>Qty</th>
+              <th>Price</th>
+              <th>Discount</th>
+              <th>Total</th>
+              <th>Currency</th>
+              <th>Customer</th>
+              <th>Contact</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Stock Section -->
+    <section id="stock">
+      <h1>Stock Management</h1>
+      <input type="text" id="productName" placeholder="Product Name" />
+      <input type="number" id="productQty" placeholder="Quantity" />
+      <input type="number" id="productPrice" placeholder="Unit Price" step="0.01" />
+      <button id="addStockBtn">Add Product</button>
+
+      <div id="stockListContainer">
+        <ul id="stockList"></ul>
+      </div>
+    </section>
+
+    <!-- Sales Section -->
+    <section id="sales">
+      <h1>Record Sale</h1>
+      <label>Product:
+        <select id="productSelect">
+          <option value="" disabled selected>Select Product...</option>
+        </select>
+      </label><br>
+      <label>Currency:
+        <select id="currencySelect">
+          <option value="MVR" selected>MVR</option>
+          <option value="USD">USD</option>
+        </select>
+      </label><br>
+      <label>Unit Price: <input type="number" id="selectedPrice" readonly /></label><br>
+      <label>Quantity: <input type="number" id="saleQty" value="1" /></label><br>
+      <label>Discount (fixed amount): <input type="number" id="saleDiscount" value="0" step="0.01" /></label><br>
+      <label>Total: <input type="number" id="saleTotal" readonly /></label><br>
+      <label>Customer Name: <input type="text" id="customerName" /></label><br>
+      <label>Customer Contact: <input type="text" id="customerContact" /></label><br>
+      <label>Notes: <input type="text" id="saleNotes" /></label><br>
+      <label>Date: <input type="date" id="saleDate" /></label><br>
+      <button id="recordSaleBtn">Record Sale</button>
+    </section>
+
+    <!-- Users Section -->
+    <section id="users">
+      <h1>User Management</h1>
+      <p>Use Firebase Console for Auth users; create docs here for roles:</p>
+      <input type="text" id="newUserUid" placeholder="User UID (from Auth console)" />
+      <select id="newUserRole">
+        <option value="admin">admin</option>
+        <option value="sales">sales</option>
+      </select>
+      <input type="text" id="newUserDisplayName" placeholder="Display name (optional)" />
+      <button id="createUserDocBtn">Create/Update Role</button>
+      <div id="usersList"></div>
+    </section>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

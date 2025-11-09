@@ -1,0 +1,188 @@
+/* Dark, mobile-friendly theme */
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #0a0f1a;
+  color: #fff;
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 180px;
+  height: 100%;
+  background-color: #111827;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 10px;
+  transition: transform 0.3s ease;
+  z-index: 1000;
+}
+
+/* Hide sidebar on mobile */
+.sidebar.mobile-hidden {
+  transform: translateX(-100%);
+}
+
+.sidebar h2 {
+  margin-bottom: 10px;
+  color: #3b82f6;
+}
+
+.sidebar button {
+  background: none;
+  border: none;
+  color: #fff;
+  margin: 5px 0;
+  padding: 8px 12px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: 0.2s;
+}
+
+.sidebar button:hover {
+  background-color: #1f2937;
+}
+
+/* Content */
+.content {
+  margin-left: 200px;
+  padding: 20px;
+  transition: margin-left 0.3s ease;
+}
+
+/* Content full width when sidebar hidden */
+.sidebar.mobile-hidden + .content {
+  margin-left: 0;
+}
+
+section {
+  display: none;
+}
+
+section.active {
+  display: block;
+}
+
+/* Dashboard Cards */
+.cards {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background-color: #1f2937;
+  padding: 12px 20px;
+  border-radius: 8px;
+  flex: 1 1 150px;
+}
+
+/* Table */
+.table-container {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-top: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table thead th {
+  background-color: #111827;
+  padding: 8px;
+  border-bottom: 1px solid #374151;
+}
+
+table tbody td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #374151;
+}
+
+/* Form Inputs */
+input, select, button {
+  padding: 6px 10px;
+  margin: 4px 0;
+  border-radius: 4px;
+  border: none;
+  font-size: 14px;
+}
+
+input, select {
+  width: 200px;
+}
+
+button {
+  background-color: #3b82f6;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background-color: #2563eb;
+}
+
+/* Login Page */
+.login-container {
+  max-width: 320px;
+  margin: 80px auto;
+  background-color: #1f2937;
+  padding: 24px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.login-container input {
+  width: 100%;
+  margin: 8px 0;
+}
+
+.error {
+  color: #f87171;
+  margin-top: 8px;
+}
+
+/* Login Logo */
+.login-logo {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 16px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Mobile Hamburger */
+.mobile-menu-btn {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 1100;
+  background-color: #3b82f6;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 20px;
+  cursor: pointer;
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+  }
+}
